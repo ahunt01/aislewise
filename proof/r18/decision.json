@@ -1,0 +1,55 @@
+{
+  "screen": "Lark",
+  "revision": 18,
+  "available": 16,
+  "visitors": 14,
+  "held": [
+    "A1",
+    "B4"
+  ],
+  "verdict": "FITS",
+  "assignment": {
+    "Owl": [
+      "B2",
+      "B3"
+    ],
+    "Fox": [
+      "A2",
+      "A3"
+    ],
+    "Bee": [
+      "A4",
+      "A5"
+    ],
+    "Ibis": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "Wren": [
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "Hare": [
+      "B5",
+      "B6"
+    ]
+  },
+  "conflict": [],
+  "spans": {},
+  "withoutEach": {},
+  "proposals": [],
+  "pin": {
+    "sha256": "939b466e7711097027814d7b19883c641f019ee08b77500def8e8378f9386c8e",
+    "stateRoot": "sha256-8145340d10b885bd835e32d85e034ae7686b84114cacdb43a1f6c4860a0bae67"
+  },
+  "ids": {
+    "snapshot": "sha256-09e564563147695a58b7e96b5f286a397049809d5202bbf69e2efe38bbc2e866",
+    "rule": "sha256-e50926a86ce222b947f07b1b987c4f5207fcb94b7ecaec9b25a80b20bd40ca26"
+  },
+  "citations": {
+    "snapshot": "sha256-70c83e64a538602d85165778aeffbdbe3d53f0df2040fd33a1a1160ff8eb51ca",
+    "rule": "sha256-65cf24bef18fac1bc2ea9bb3b79bc0b84bf60db413390277a1f8171ebffe59bf"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+.knolo/
+*.log
+.env*
+.DS_Store

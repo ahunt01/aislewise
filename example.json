@@ -1,0 +1,101 @@
+{
+  "sections": [
+    [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    [
+      "A4",
+      "A5",
+      "A6"
+    ],
+    [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    [
+      "B4",
+      "B5",
+      "B6"
+    ],
+    [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    [
+      "C4",
+      "C5",
+      "C6"
+    ]
+  ],
+  "aisle": [
+    "A3",
+    "A4",
+    "B3",
+    "B4",
+    "C3",
+    "C4"
+  ],
+  "parties": [
+    {
+      "id": "Fox",
+      "size": 2,
+      "rows": [
+        "A"
+      ],
+      "aisle": true
+    },
+    {
+      "id": "Owl",
+      "size": 2,
+      "rows": [
+        "B"
+      ],
+      "aisle": true
+    },
+    {
+      "id": "Bee",
+      "size": 2,
+      "rows": [
+        "A",
+        "B"
+      ],
+      "aisle": true
+    },
+    {
+      "id": "Ibis",
+      "size": 3,
+      "rows": [
+        "C"
+      ],
+      "aisle": false
+    },
+    {
+      "id": "Wren",
+      "size": 3,
+      "rows": [
+        "A",
+        "B",
+        "C"
+      ],
+      "aisle": false
+    },
+    {
+      "id": "Hare",
+      "size": 2,
+      "rows": [
+        "A",
+        "B",
+        "C"
+      ],
+      "aisle": false
+    }
+  ],
+  "held": [
+    "A3",
+    "B4"
+  ]
+}

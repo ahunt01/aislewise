@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Aislewise · Lark cinema</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0d1319;--ink:#f9f3e7;--dim:#b4c0c7;--amber:#ffcb81;--sea:#83dfc2;--line:#34414a}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:24px 32px}
+header,nav,.legend,.rows,.summary,.cast>div{display:flex;align-items:center}
+header,.summary,.cast>div{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:19px}
+.logo{font:bold 27px Georgia,serif;letter-spacing:-1px}
+.logo:before{content:'✦';color:var(--amber);margin-right:10px}
+.eyebrow,small,summary,.screen,#state{font:600 12px/1.45 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow,small{color:var(--dim)}
+nav{gap:6px}
+button{background:transparent;color:var(--ink);font:600 14px/1.25 system-ui,sans-serif;border:1px solid #495760;padding:11px 16px;cursor:pointer;border-radius:7px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:hover{border-color:var(--amber)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.summary{padding:26px 0 22px;gap:14px}
+h1,h2{margin:0;font:normal clamp(30px,4.5vw,52px)/1.12 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+h1{margin-top:6px}
+.metrics{display:flex;gap:26px}
+.metrics span{display:grid;text-align:center}
+b{font-variant-numeric:tabular-nums}
+.metrics b{font:normal 32px/1.2 Georgia,serif}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr);gap:24px}
+.panel{background:#161f27;border:1px solid var(--line);border-radius:15px}
+.map{padding:24px 32px;background:radial-gradient(ellipse at center top,#253844,transparent 70%),#131d26;display:flex;flex-direction:column;justify-content:space-between}
+.screen{width:87%;text-align:center;letter-spacing:.38em;color:#cfe1e8;margin:0 auto 20px}
+.screen:before{content:'';display:block;height:22px;border-top:3px solid #d7e8eb;border-radius:50%;filter:drop-shadow(0 0 9px #d6fbff)}
+.rows{display:grid;grid-template-columns:repeat(3,1fr) .68fr repeat(3,1fr);gap:14px 7px;margin:0 auto;width:100%;max-width:485px}
+.seat{display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:13px 13px 8px 8px;background:#273540;border:1px solid #455764;border-bottom:5px solid #41515c;min-height:64px;line-height:1.25;font-size:13px;color:#ced7dc}
+.seat span{font-size:15px;font-weight:700}
+.seat:nth-child(6n + 4){grid-column:5}
+.seat.held{background:repeating-linear-gradient(-45deg,#28303a 0 5px,#1b232c 5px 10px);color:#ecddcf;border-color:#66727b}
+.candidate,.filled{background:var(--fill,var(--amber));color:#131c25;border-color:#0003}
+.seat.candidate{border-bottom-color:#cd8e3e}
+.legend{justify-content:center;gap:17px;flex-wrap:wrap;color:var(--dim);font-size:13px;margin:22px 0 8px}
+.legend b{color:var(--amber)}
+p{margin:8px 0;color:var(--dim);line-height:1.5;font-size:15px}
+.map p{text-align:center;font-size:13px}
+aside{padding:24px}
+#state{color:var(--amber)}
+h2{font-size:30px;margin:10px 0}
+.cast{margin-top:16px}
+.cast>div{padding:7px 0;gap:6px;border-top:1px solid var(--line);font-size:14px}
+.cast span{color:var(--dim);font-size:13px}
+.cast strong{min-width:51px}
+.cast b{margin-left:auto}
+.moves{display:grid;grid-template-columns:minmax(190px,1fr) minmax(236px,1.4fr);gap:18px;margin:21px 0;align-items:center}
+#swaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#swaps button{padding:11px 3px;font-variant-numeric:tabular-nums}
+#swaps button[aria-pressed=true]{background:var(--amber)}
+.moves h2{font-size:24px}
+.moves p{font-size:14px}
+details{border-top:1px solid var(--line);padding:18px 0;color:var(--dim)}
+summary{cursor:pointer;color:var(--sea)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;background:#161f27;line-height:1.7}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:12px}.map{padding:20px 30px}.metrics{gap:14px}.moves{grid-template-columns:1fr;gap:6px}.summary{flex-wrap:wrap}.summary h1{font-size:36px}.seat{min-height:57px}.screen{max-width:460px}main{max-width:690px;padding:18px 22px}}
+@media(max-width:560px){main{padding:15px 12px}.logo{font-size:23px}.logo:before{margin-right:4px}header{flex-wrap:wrap;gap:12px;padding-bottom:14px}button{padding:10px 11px;font-size:13px}.metrics{gap:24px}.metrics b{font-size:23px}.summary{padding:18px 0;gap:12px}.summary h1{font-size:31px}.metrics span{display:flex;align-items:center;gap:5px}small{font-size:10px}.map,aside{padding:15px 12px}.rows{gap:10px 3px}.seat{font-size:11px;min-height:49px;border-radius:9px 9px 5px 5px}.seat span{font-size:12px}.legend{font-size:12px;gap:9px;margin-top:13px}.screen{margin-bottom:14px}.cast>div{font-size:13px}.cast strong{min-width:35px}.cast span{font-size:12px}.cast b{text-align:right}.moves{margin:11px 0 20px}#swaps button{font-size:13px}}
+</style></head>
+<body><main>
+<header><div class="logo">Aislewise</div>
+<nav aria-label="Source snapshot"><button id="early">Plan 17</button><button id="late">Plan 18</button></nav></header>
+<div class="summary"><div><div class="eyebrow">Lark cinema &nbsp; / &nbsp; Group transfer</div>
+<h1 id="headline">Can everyone sit together?</h1></div>
+<div class="metrics"><span><b>14</b><small>People</small></span><span><b>16</b><small>Free</small></span><span><b>2</b><small>Held</small></span></div></div>
+<div class="grid">
+<section class="panel map" aria-label="Seating plan">
+<div class="screen">Screen</div><div class="rows" id="seats"></div>
+<div><div class="legend"><span>× &nbsp;Held</span><span>· &nbsp;Unused</span><b id="key">◆ &nbsp;Contested pairs</b></div>
+<p id="mapNote">The centre aisle separates columns 3 and 4.</p></div></section>
+<aside class="panel" aria-live="polite">
+<div id="state">Offline preview</div><h2 id="verdict">Open Aislewise.html</h2>
+<p id="why">This template needs the two checked plans.</p>
+<div class="cast" id="cast"></div></aside>
+</div>
+<section class="moves"><div><h2>Try moving one hold</h2>
+<p>Six of 32 swaps work. Pick a move from Plan 17 to preview it. No inventory changes.</p></div>
+<div id="swaps" aria-label="Hypothetical hold moves"></div></section>
+<details><summary id="label">What the receipts cover</summary>
+<p id="scope"></p>
+<p>Each receipt checks a query against one image. It cannot certify that a layout is accurate, current or authorised. The seating check runs separately. Receipts from Plan 17 fail the revision check for Plan 18.</p>
+<pre id="proof"></pre>
+<p>Fictional example. The figures come from the last local build. Run <code>npm run replay</code> in the source folder to check them again.</p>
+</details>
+</main><script>
+'use strict'
+const archive=/*ARCHIVE*/null
+const $=id=>document.getElementById(id)
+const colors={Fox:'#9adecc',Owl:'#b5c9ff',Bee:'#ffcf82',Wren:'#d9baf1',Ibis:'#d0df97',Hare:'#ffb09d'}
+if(archive) {
+ const [early,late]=archive
+ const buttons=early.output.proposals.map((p,i)=>{
+   const b=document.createElement('button')
+   b.textContent=p.release+' → '+p.hold
+   b.setAttribute('aria-label','Move hold from '+p.release+' to '+p.hold)
+   b.onclick=()=>paint(early,i)
+   $('swaps').append(b)
+   return b
+ })
+ function paint(record,index=-1){
+   const {snapshot:{job},output:o}=record
+   const swap=o.proposals[index]
+   const plan=swap?swap.plan:o.assignment
+   const held=swap?job.held.map(s=>s===swap.release?swap.hold:s):job.held
+   const pairs=Object.values(o.spans).flat(2)
+   $('early').setAttribute('aria-pressed',record===early&&!swap)
+   $('late').setAttribute('aria-pressed',record===late)
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',index===i))
+   $('headline').textContent=plan?'All six groups fit.':'Two spare seats, no fit.'
+   $('state').textContent=swap?'Simulation  /  Plan 17':'Plan '+o.revision+'  /  Two checked receipts'
+   $('state').style.color=swap||!plan?'var(--amber)':'var(--sea)'
+   $('verdict').textContent=swap?'Hold '+swap.hold+' instead of '+swap.release:plan?'One hold moved':'Three groups, two pairs'
+   $('why').textContent=swap?'This move keeps 16 seats available. It is a proposal only. Select a numbered plan to return to the recorded holds.':plan?'Plan 18 moves the hold from A3 to A1. That opens A2–A3 for Fox, leaving A4–A5 for Bee.':'Fox needs the row A pair beside the aisle. Owl needs the row B pair. Bee can take either, but both are needed. The other three groups cannot fix that conflict.'
+   $('key').textContent=plan?'Names show bookings':'◆  Contested pairs'
+   $('mapNote').textContent=plan?'All 14 people sit with their own group. No group crosses the centre aisle.':'Only the two qualifying pairs are highlighted. The gap is the aisle.'
+   $('seats').replaceChildren()
+   for(const seat of job.sections.flat()){
+     const d=document.createElement('div'),status=document.createElement('span')
+     const id=plan&&Object.keys(plan).find(k=>plan[k].includes(seat))
+     const cls=held.includes(seat)?'held':id?'filled':pairs.includes(seat)&&!plan?'candidate':'unused'
+     status.textContent=id||({held:'×',unused:'·',candidate:'◆'})[cls]
+     d.className='seat '+cls
+     if(id)d.style.setProperty('--fill',colors[id])
+     d.setAttribute('aria-label',seat+' '+(id||cls))
+     d.append(seat,status)
+     $('seats').append(d)
+   }
+   $('cast').replaceChildren()
+   for(const p of job.parties){
+     if(!plan&&!o.conflict.includes(p.id))continue
+     const line=document.createElement('div'),name=document.createElement('strong'),size=document.createElement('span'),value=document.createElement('b')
+     name.textContent=p.id
+     name.style.color=plan?colors[p.id]:'var(--amber)'
+     size.textContent=p.size+(p.aisle?' · aisle':' seats')
+     value.textContent=(plan?[plan[p.id]]:o.spans[p.id]).map(span=>span[0]+'–'+span.at(-1)).join(' or ')
+     line.append(name,size,value)
+     $('cast').append(line)
+   }
+   $('label').textContent='Plan '+o.revision+'  /  What the receipts cover'
+   $('scope').textContent=swap?'Only the original Plan 17 and its rules have receipts here. This preview is a local calculation.':'The two queries retrieved one screen record and one group policy. Their contents were checked against the local source notes.'
+   $('proof').textContent='Image SHA-256\n'+o.pin.sha256+'\n\nState root\n'+o.pin.stateRoot+'\n\nScreen receipt · screenchange\n'+o.citations.snapshot+'\n\nRule receipt · blockpolicy uninterrupted\n'+o.citations.rule
+ }
+ $('early').onclick=()=>paint(early)
+ $('late').onclick=()=>paint(late)
+ paint(early)
+}
+</script></body></html>

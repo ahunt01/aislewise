@@ -1,0 +1,279 @@
+{
+  "screen": "Lark",
+  "revision": 17,
+  "available": 16,
+  "visitors": 14,
+  "held": [
+    "A3",
+    "B4"
+  ],
+  "verdict": "CONFLICT",
+  "assignment": null,
+  "conflict": [
+    "Fox",
+    "Owl",
+    "Bee"
+  ],
+  "spans": {
+    "Fox": [
+      [
+        "A4",
+        "A5"
+      ]
+    ],
+    "Owl": [
+      [
+        "B2",
+        "B3"
+      ]
+    ],
+    "Bee": [
+      [
+        "A4",
+        "A5"
+      ],
+      [
+        "B2",
+        "B3"
+      ]
+    ]
+  },
+  "withoutEach": {
+    "Fox": {
+      "Owl": [
+        "B2",
+        "B3"
+      ],
+      "Bee": [
+        "A4",
+        "A5"
+      ]
+    },
+    "Owl": {
+      "Fox": [
+        "A4",
+        "A5"
+      ],
+      "Bee": [
+        "B2",
+        "B3"
+      ]
+    },
+    "Bee": {
+      "Fox": [
+        "A4",
+        "A5"
+      ],
+      "Owl": [
+        "B2",
+        "B3"
+      ]
+    }
+  },
+  "proposals": [
+    {
+      "release": "A3",
+      "hold": "A1",
+      "plan": {
+        "Owl": [
+          "B2",
+          "B3"
+        ],
+        "Fox": [
+          "A2",
+          "A3"
+        ],
+        "Bee": [
+          "A4",
+          "A5"
+        ],
+        "Ibis": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "Wren": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "Hare": [
+          "B5",
+          "B6"
+        ]
+      }
+    },
+    {
+      "release": "A3",
+      "hold": "A6",
+      "plan": {
+        "Owl": [
+          "B2",
+          "B3"
+        ],
+        "Fox": [
+          "A2",
+          "A3"
+        ],
+        "Bee": [
+          "A4",
+          "A5"
+        ],
+        "Ibis": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "Wren": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "Hare": [
+          "B5",
+          "B6"
+        ]
+      }
+    },
+    {
+      "release": "A3",
+      "hold": "B1",
+      "plan": {
+        "Owl": [
+          "B2",
+          "B3"
+        ],
+        "Fox": [
+          "A2",
+          "A3"
+        ],
+        "Bee": [
+          "A4",
+          "A5"
+        ],
+        "Ibis": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "Wren": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "Hare": [
+          "B5",
+          "B6"
+        ]
+      }
+    },
+    {
+      "release": "B4",
+      "hold": "A6",
+      "plan": {
+        "Fox": [
+          "A4",
+          "A5"
+        ],
+        "Owl": [
+          "B2",
+          "B3"
+        ],
+        "Bee": [
+          "B4",
+          "B5"
+        ],
+        "Ibis": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "Wren": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "Hare": [
+          "A1",
+          "A2"
+        ]
+      }
+    },
+    {
+      "release": "B4",
+      "hold": "B1",
+      "plan": {
+        "Fox": [
+          "A4",
+          "A5"
+        ],
+        "Owl": [
+          "B2",
+          "B3"
+        ],
+        "Bee": [
+          "B4",
+          "B5"
+        ],
+        "Ibis": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "Wren": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "Hare": [
+          "A1",
+          "A2"
+        ]
+      }
+    },
+    {
+      "release": "B4",
+      "hold": "B6",
+      "plan": {
+        "Fox": [
+          "A4",
+          "A5"
+        ],
+        "Owl": [
+          "B2",
+          "B3"
+        ],
+        "Bee": [
+          "B4",
+          "B5"
+        ],
+        "Ibis": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "Wren": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "Hare": [
+          "A1",
+          "A2"
+        ]
+      }
+    }
+  ],
+  "pin": {
+    "sha256": "3acda86af60b1dfda370040cc1996a9c400bf48b735317f212ce4ed5598b0d7e",
+    "stateRoot": "sha256-636fd86c5355c75a67ef496dc78ad43a264afa9f8fcb9885d56e729d2fbbfa9d"
+  },
+  "ids": {
+    "snapshot": "sha256-a62adcfc9265089c0dfce03dcd3bc06fc109679d2a2362b0c0b48ad0a82a64b1",
+    "rule": "sha256-e50926a86ce222b947f07b1b987c4f5207fcb94b7ecaec9b25a80b20bd40ca26"
+  },
+  "citations": {
+    "snapshot": "sha256-49d3c2711948ac66c7b05f901aee9898923b1209054f629379b342c64a94b37a",
+    "rule": "sha256-9b459cbe8672161a504dcbe619bf933edf96c1ea5e28894b6d8072a50f2ce19c"
+  }
+}
